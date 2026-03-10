@@ -16,6 +16,22 @@ const Admin = () => {
     image: '',
     stock: ''
   });
+  const [uploading, setUploading] = useState(false);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setUploading(true);
+      try {
+        const { imageUrl } = await productApi.uploadImage(e.target.files[0]);
+        setFormData({ ...formData, image: imageUrl });
+        toast.success('Image uploaded!');
+      } catch (error) {
+        toast.error('Image upload failed');
+      } finally {
+        setUploading(false);
+      }
+    }
+  };
 
   const fetchProducts = () => {
     productApi.getAll().then(setProducts);
@@ -151,14 +167,25 @@ const Admin = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Image URL</label>
-              <input 
-                required
-                type="text" 
-                className="w-full px-4 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
-                value={formData.image}
-                onChange={e => setFormData({...formData, image: e.target.value})}
-              />
+              <label className="block text-sm font-medium mb-1">Product Image</label>
+              <div className="space-y-2">
+                <input 
+                  type="text" 
+                  placeholder="Image URL"
+                  className="w-full px-4 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:border-slate-600"
+                  value={formData.image}
+                  onChange={e => setFormData({...formData, image: e.target.value})}
+                />
+                <div className="flex items-center gap-2">
+                  <label className="flex-1 cursor-pointer bg-gray-100 dark:bg-slate-700 py-2 px-4 rounded-lg text-center text-sm border border-dashed border-gray-300 dark:border-slate-600 hover:bg-gray-200 dark:hover:bg-slate-600 transition">
+                    <span>{uploading ? 'Uploading...' : 'Upload Image File'}</span>
+                    <input type="file" className="hidden" onChange={handleFileChange} disabled={uploading} accept="image/*" />
+                  </label>
+                  {formData.image && (
+                    <img src={formData.image} alt="Preview" className="w-10 h-10 object-cover rounded-lg" />
+                  )}
+                </div>
+              </div>
             </div>
             <div className="md:col-span-2 pt-4">
               <button type="submit" className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition flex items-center">

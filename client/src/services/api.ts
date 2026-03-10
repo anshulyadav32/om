@@ -11,6 +11,13 @@ export const productApi = {
   create: (product: Omit<Product, 'id'>) => api.post<Product>('/products', product).then((res) => res.data),
   update: (id: string, product: Partial<Product>) => api.put<Product>(`/products/${id}`, product).then((res) => res.data),
   delete: (id: string) => api.delete(`/products/${id}`),
+  uploadImage: (file: File) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return api.post<{ imageUrl: string }>('/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    }).then(res => res.data);
+  }
 };
 
 export const orderApi = {

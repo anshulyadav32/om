@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { productApi } from '../services/api';
 import { Product } from '../types';
 import ProductCard from '../components/ProductCard';
+import Skeleton from '../components/Skeleton';
 import { Search, Filter } from 'lucide-react';
 
 const ProductListing = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('newest');
@@ -15,6 +17,7 @@ const ProductListing = () => {
     productApi.getAll().then(data => {
       setProducts(data);
       setFilteredProducts(data);
+      setLoading(false);
     });
   }, []);
 
@@ -80,7 +83,17 @@ const ProductListing = () => {
         </div>
       </div>
 
-      {filteredProducts.length > 0 ? (
+      {loading ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {Array(8).fill(0).map((_, i) => (
+            <div key={i} className="space-y-4">
+              <Skeleton className="aspect-square w-full rounded-xl" />
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-8 w-1/2" />
+            </div>
+          ))}
+        </div>
+      ) : filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {filteredProducts.map(product => (
             <ProductCard key={product.id} product={product} />

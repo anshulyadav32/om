@@ -4,12 +4,17 @@ import { ArrowRight, ShoppingBag, ShieldCheck, Truck } from 'lucide-react';
 import { productApi } from '../services/api';
 import { Product } from '../types';
 import ProductCard from '../components/ProductCard';
+import Skeleton from '../components/Skeleton';
 
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    productApi.getAll().then(products => setFeaturedProducts(products.slice(0, 4)));
+    productApi.getAll().then(products => {
+      setFeaturedProducts(products.slice(0, 4));
+      setLoading(false);
+    });
   }, []);
 
   return (
@@ -39,41 +44,43 @@ const Home = () => {
 
       {/* Features */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
-          <div className="bg-blue-50 p-4 rounded-full text-blue-600 mb-4">
-            <Truck size={32} />
+        {[
+          { icon: <Truck size={32} />, title: 'Free Shipping', desc: 'On all orders over $100', color: 'blue' },
+          { icon: <ShieldCheck size={32} />, title: 'Secure Payment', desc: '100% secure checkout', color: 'green' },
+          { icon: <ShoppingBag size={32} />, title: 'Easy Returns', desc: '30-day money-back guarantee', color: 'purple' },
+        ].map((f, i) => (
+          <div key={i} className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col items-center text-center transition-colors">
+            <div className={`bg-${f.color}-50 dark:bg-${f.color}-900/20 p-4 rounded-full text-${f.color}-600 dark:text-${f.color}-400 mb-4`}>
+              {f.icon}
+            </div>
+            <h3 className="text-xl font-bold mb-2 dark:text-white">{f.title}</h3>
+            <p className="text-gray-500 dark:text-gray-400">{f.desc}</p>
           </div>
-          <h3 className="text-xl font-bold mb-2">Free Shipping</h3>
-          <p className="text-gray-500">On all orders over $100</p>
-        </div>
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
-          <div className="bg-green-50 p-4 rounded-full text-green-600 mb-4">
-            <ShieldCheck size={32} />
-          </div>
-          <h3 className="text-xl font-bold mb-2">Secure Payment</h3>
-          <p className="text-gray-500">100% secure checkout</p>
-        </div>
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
-          <div className="bg-purple-50 p-4 rounded-full text-purple-600 mb-4">
-            <ShoppingBag size={32} />
-          </div>
-          <h3 className="text-xl font-bold mb-2">Easy Returns</h3>
-          <p className="text-gray-500">30-day money-back guarantee</p>
-        </div>
+        ))}
       </section>
 
       {/* Featured Products */}
       <section>
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Featured Products</h2>
-          <Link to="/products" className="text-blue-600 font-semibold hover:underline flex items-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Featured Products</h2>
+          <Link to="/products" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center">
             View All <ArrowRight className="ml-1" size={18} />
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {featuredProducts.map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {loading ? (
+            Array(4).fill(0).map((_, i) => (
+              <div key={i} className="space-y-4">
+                <Skeleton className="aspect-square w-full rounded-xl" />
+                <Skeleton className="h-6 w-3/4" />
+                <Skeleton className="h-8 w-1/2" />
+              </div>
+            ))
+          ) : (
+            featuredProducts.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))
+          )}
         </div>
       </section>
     </div>
