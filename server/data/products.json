@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "name": "Classic White Tee",
+    "description": "A comfortable, high-quality 100% cotton white t-shirt. Perfect for everyday wear.",
+    "price": 25.00,
+    "category": "Apparel",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800",
+    "stock": 50
+  },
+  {
+    "id": "2",
+    "name": "Minimalist Leather Watch",
+    "description": "Elegant watch with a genuine leather strap and a clean minimalist face.",
+    "price": 120.00,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
+    "stock": 15
+  },
+  {
+    "id": "3",
+    "name": "Premium Wireless Headphones",
+    "description": "Noise-cancelling over-ear headphones with superior sound quality and long battery life.",
+    "price": 299.00,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
+    "stock": 20
+  },
+  {
+    "id": "4",
+    "name": "Eco-Friendly Water Bottle",
+    "description": "Double-walled stainless steel water bottle that keeps drinks cold for 24 hours.",
+    "price": 35.00,
+    "category": "Lifestyle",
+    "image": "https://images.unsplash.com/photo-1602143399827-bd95967c35ac?auto=format&fit=crop&q=80&w=800",
+    "stock": 100
+  },
+  {
+    "id": "5",
+    "name": "Urban Explorer Backpack",
+    "description": "Durable, water-resistant backpack with multiple compartments and a laptop sleeve.",
+    "price": 85.00,
+    "category": "Accessories",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800",
+    "stock": 30
+  }
+]
